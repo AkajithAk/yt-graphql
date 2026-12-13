@@ -10,8 +10,6 @@ client/build/
 server/dist/
 
 # Environment files
-.env
-.env.*
 !.env.example
 
 # Logs
