@@ -1,53 +1,59 @@
-let users = [
-    {
-        id:"1",
-        name:"ddd",
-        email:"ddd@mail.com"
-    },
-    {
-        id:"2",
-        name:"bbb",
-        email:"bbb@mail.com"
-    },
-    {
-        id:"3",
-        name:"ccc",
-        email:"ccc@mail.com"
-    },
-    {
-        id:"4",
-        name:"ddd",
-        email:"ddd@mail.com"
-    },
-]
+import User from "./Module/User.js"
+// let users = [
+//     {
+//         id:"1",
+//         name:"ddd",
+//         email:"ddd@mail.com"
+//     },
+//     {
+//         id:"2",
+//         name:"bbb",
+//         email:"bbb@mail.com"
+//     },
+//     {
+//         id:"3",
+//         name:"ccc",
+//         email:"ccc@mail.com"
+//     },
+//     {
+//         id:"4",
+//         name:"ddd",
+//         email:"ddd@mail.com"
+//     },
+// ]
 
 const resolver ={
     Query: {
-        getUsers:()=>users
+        getUsers:async()=>{
+           return await  User.find()
+        }
     },
     Mutation:{
-        addUser(_,{name,email}){
-            const newUser= {
-                id: String(users.length + 1),
+        addUser: async(_,{name,email})=>{
+            const newUser= await User.create({
                 name,
                 email
-            }
-            users.push(newUser)
+            })
             // return newUser
-            return users
+            return User.find()
         },
-        updateUser(_,{id,name,email}){
-            const user = users.find(data=>data.id===id)
-            user.name = name
-            user.email = email
+        updateUser:async(_,{id,name,email})=>{
+            // const user = users.find(data=>data.id===id)
+            // user.name = name
+            // user.email = email
 
-            return user
+            // return user
+            const user =await User.findByIdAndUpdate(id,{
+                name,email
+            },
+            {new: true}
+
+        )
+        return user
         },
-        deleteUser(_,{id}){
-           const userIndex = users.findIndex(data=>data.id===id)
-           users.splice(userIndex,1)
-            
-           return true
+        deleteUser: async(_,{id})=>{
+           const deletedUser = await User.findByIdAndDelete(id)
+           return !!deletedUser
         }
     }
 }
